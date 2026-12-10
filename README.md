@@ -1,13 +1,13 @@
-# Aragonese spelling and machine translation
+# Old and new spelling in Aragonese
 
-Aragonese has had several spelling systems, and the official one is from 2023. I wanted to see if translation models still understand text written in an older spelling.
+Aragonese has been written with several spelling systems, and the official one only dates from 2023. There's still text online in the older ones, so I wanted to see if translation models can read them.
 
-I took 50 sentences from the Aragonese Wikipedia, each in an older version (before 2010) and the current one. The words are the same and almost only the spelling changes:
+I used 50 sentences from the Aragonese Wikipedia that were respelled at some point. For each one I have the version from before 2010 and the current one, for example:
 
 - old: O cantón tien una superfizie de 243 km² y una poblazión de 53.200 abitans.
 - new: O cantón tien una superficie de 243 km² y una población de 53.200 habitants.
 
-Then I translated both versions into Spanish with TAN-IBE and SalamandraTA 7B.
+I translated both into Spanish with TAN-IBE and SalamandraTA 7B and compared the scores.
 
 ## Results
 
@@ -18,22 +18,22 @@ Aragonese to Spanish, BLEU / chrF:
 | TAN-IBE | 50.2 / 75.8 | 70.4 / 85.9 |
 | SalamandraTA 7B | 80.8 / 91.0 | 81.8 / 91.7 |
 
-TAN-IBE does much worse with the old spelling. SalamandraTA barely changes. I don't know why yet. It could be the training data or the size of the model.
+TAN-IBE loses about 20 BLEU points with the old spelling and SalamandraTA loses one. I don't know why yet. Maybe it's the training data, maybe SalamandraTA is just a much bigger model.
 
-I also translated the Spanish into Aragonese and compared it with each version:
+I also went the other way, from Spanish into Aragonese, and scored the same translation against each spelling:
 
 | Model | Against old spelling | Against new spelling |
 |---|---|---|
 | TAN-IBE | 31.7 / 70.8 | 52.4 / 81.2 |
 | SalamandraTA 7B | 34.6 / 71.7 | 52.6 / 81.6 |
 
-## Problems
+## Limits
 
-- It's only 50 sentences.
-- The Spanish comes from WikiMatrix, which matches sentences automatically. I kept the 50 pairs that look most alike, so they are probably easier than normal text.
-- A few pairs also have small differences in accents or endings.
+- 50 sentences is very little.
+- The Spanish comes from WikiMatrix, which matches sentences automatically. I kept the 50 pairs where the two languages look most alike, so they're probably easier than normal text.
+- In a few pairs an accent or an ending changes too.
 - No Aragonese speaker has checked them.
-- The models may have seen these sentences in training.
+- Both models may have seen these sentences in training.
 
 ## Files
 
